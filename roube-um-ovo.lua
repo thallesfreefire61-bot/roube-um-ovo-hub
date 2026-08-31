@@ -1,5 +1,5 @@
 -- ============================================
--- ROUBE UM OVO - SCRIPT AUTOMATICO v1.0
+-- ECLIPSE HUB - ROUBE UM OVO v2.0
 -- ============================================
 
 local Players = game:GetService("Players")
@@ -25,107 +25,130 @@ local Config = {
 -- CRIAR GUI DO MENU
 -- ============================================
 local screenGui = Instance.new("ScreenGui")
-screenGui.Name = "EggHubMenu"
+screenGui.Name = "EclipseHubMenu"
 screenGui.ResetOnSpawn = false
 screenGui.Parent = player:WaitForChild("PlayerGui")
 
--- Frame Principal (arrastável)
+-- Frame Principal (pequeno e compacto)
 local mainFrame = Instance.new("Frame")
 mainFrame.Name = "MainFrame"
-mainFrame.Size = UDim2.new(0, 400, 0, 500)
-mainFrame.Position = UDim2.new(0.5, -200, 0.5, -250)
-mainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+mainFrame.Size = UDim2.new(0, 350, 0, 450)
+mainFrame.Position = UDim2.new(1, -370, 0.5, -225)
+mainFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 25)
 mainFrame.BorderSizePixel = 0
 mainFrame.Parent = screenGui
 
 -- Adicionar cantos arredondados
 local corner = Instance.new("UICorner")
-corner.CornerRadius = UDim.new(0, 10)
+corner.CornerRadius = UDim.new(0, 15)
 corner.Parent = mainFrame
 
--- Header do Menu
+-- Border estilo Eclipse
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(138, 43, 226)
+stroke.Thickness = 2
+stroke.Parent = mainFrame
+
+-- Header do Menu (Roxo Eclipse)
 local headerFrame = Instance.new("Frame")
 headerFrame.Name = "Header"
-headerFrame.Size = UDim2.new(1, 0, 0, 40)
-headerFrame.BackgroundColor3 = Color3.fromRGB(0, 120, 215)
+headerFrame.Size = UDim2.new(1, 0, 0, 60)
+headerFrame.BackgroundColor3 = Color3.fromRGB(30, 15, 50)
 headerFrame.BorderSizePixel = 0
 headerFrame.Parent = mainFrame
 
-local headerCorner = Instance.new("UICorner")
-headerCorner.CornerRadius = UDim.new(0, 10)
-headerCorner.Parent = headerFrame
+local headerStroke = Instance.new("UIStroke")
+headerStroke.Color = Color3.fromRGB(138, 43, 226)
+headerStroke.Thickness = 1
+headerStroke.Parent = headerFrame
 
-local titleLabel = Instance.new("TextLabel")
-titleLabel.Name = "Title"
-titleLabel.Size = UDim2.new(0.7, 0, 1, 0)
-titleLabel.BackgroundTransparency = 1
-titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
-titleLabel.TextSize = 16
-titleLabel.Font = Enum.Font.GothamBold
-titleLabel.Text = "🥚 ROUBE UM OVO"
-titleLabel.TextXAlignment = Enum.TextXAlignment.Left
-titleLabel.Parent = headerFrame
+-- Logo Eclipse
+local logoLabel = Instance.new("TextLabel")
+logoLabel.Name = "Logo"
+logoLabel.Size = UDim2.new(0.7, 0, 1, 0)
+logoLabel.BackgroundTransparency = 1
+logoLabel.TextColor3 = Color3.fromRGB(138, 43, 226)
+logoLabel.TextSize = 18
+logoLabel.Font = Enum.Font.GothamBold
+logoLabel.Text = "⚡ ECLIPSE HUB"
+logoLabel.TextXAlignment = Enum.TextXAlignment.Left
+logoLabel.Parent = headerFrame
 
--- Botão Ocultar
+-- Botão Ocultar/Minimizar
 local hideButton = Instance.new("TextButton")
 hideButton.Name = "HideButton"
-hideButton.Size = UDim2.new(0, 40, 1, 0)
-hideButton.Position = UDim2.new(0.6, 0, 0, 0)
-hideButton.BackgroundColor3 = Color3.fromRGB(0, 100, 180)
+hideButton.Size = UDim2.new(0, 45, 0, 45)
+hideButton.Position = UDim2.new(0.75, 0, 0.075, 0)
+hideButton.BackgroundColor3 = Color3.fromRGB(138, 43, 226)
 hideButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-hideButton.TextSize = 14
+hideButton.TextSize = 20
 hideButton.Font = Enum.Font.GothamBold
 hideButton.Text = "−"
 hideButton.BorderSizePixel = 0
 hideButton.Parent = headerFrame
 
+local hideCorner = Instance.new("UICorner")
+hideCorner.CornerRadius = UDim.new(0, 8)
+hideCorner.Parent = hideButton
+
 -- Botão Fechar
 local closeButton = Instance.new("TextButton")
 closeButton.Name = "CloseButton"
-closeButton.Size = UDim2.new(0, 40, 1, 0)
-closeButton.Position = UDim2.new(0.9, 0, 0, 0)
-closeButton.BackgroundColor3 = Color3.fromRGB(220, 20, 20)
+closeButton.Size = UDim2.new(0, 45, 0, 45)
+closeButton.Position = UDim2.new(0.87, 0, 0.075, 0)
+closeButton.BackgroundColor3 = Color3.fromRGB(220, 20, 60)
 closeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-closeButton.TextSize = 14
+closeButton.TextSize = 20
 closeButton.Font = Enum.Font.GothamBold
 closeButton.Text = "✕"
 closeButton.BorderSizePixel = 0
 closeButton.Parent = headerFrame
 
--- Content Frame (scrollável)
+local closeCorner = Instance.new("UICorner")
+closeCorner.CornerRadius = UDim.new(0, 8)
+closeCorner.Parent = closeButton
+
+-- Content Frame
 local contentFrame = Instance.new("Frame")
 contentFrame.Name = "Content"
-contentFrame.Size = UDim2.new(1, 0, 1, -40)
-contentFrame.Position = UDim2.new(0, 0, 0, 40)
-contentFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+contentFrame.Size = UDim2.new(1, 0, 1, -60)
+contentFrame.Position = UDim2.new(0, 0, 0, 60)
+contentFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 35)
 contentFrame.BorderSizePixel = 0
 contentFrame.Parent = mainFrame
+contentFrame.Visible = true
 
 -- ScrollingFrame para Top 5
 local scrolling = Instance.new("ScrollingFrame")
 scrolling.Name = "ScrollingFrame"
-scrolling.Size = UDim2.new(1, -10, 0.7, -10)
-scrolling.Position = UDim2.new(0, 5, 0, 5)
-scrolling.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+scrolling.Size = UDim2.new(1, -15, 0.65, -15)
+scrolling.Position = UDim2.new(0, 7.5, 0, 10)
+scrolling.BackgroundColor3 = Color3.fromRGB(25, 15, 45)
 scrolling.BorderSizePixel = 0
 scrolling.CanvasSize = UDim2.new(0, 0, 0, 0)
-scrolling.ScrollBarThickness = 6
+scrolling.ScrollBarThickness = 5
+scrolling.ScrollBarImageColor3 = Color3.fromRGB(138, 43, 226)
 scrolling.Parent = contentFrame
 
 local scrollCorner = Instance.new("UICorner")
-scrollCorner.CornerRadius = UDim.new(0, 8)
+scrollCorner.CornerRadius = UDim.new(0, 10)
 scrollCorner.Parent = scrolling
 
+local scrollStroke = Instance.new("UIStroke")
+scrollStroke.Color = Color3.fromRGB(138, 43, 226)
+scrollStroke.Thickness = 1
+scrollStroke.Parent = scrolling
+
 local listLayout = Instance.new("UIListLayout")
-listLayout.Padding = UDim.new(0, 5)
+listLayout.Padding = UDim.new(0, 8)
 listLayout.Parent = scrolling
 
 -- Botão "Go to Egg"
 local goButton = Instance.new("TextButton")
 goButton.Name = "GoButton"
 goButton.Size = UDim2.new(0.95, 0, 0, 50)
-goButton.Position = UDim2.new(0.025, 0, 0.75, 0)
-goButton.BackgroundColor3 = Color3.fromRGB(0, 180, 100)
+goButton.Position = UDim2.new(0.025, 0, 0.72, 0)
+goButton.BackgroundColor3 = Color3.fromRGB(138, 43, 226)
 goButton.TextColor3 = Color3.fromRGB(255, 255, 255)
 goButton.TextSize = 14
 goButton.Font = Enum.Font.GothamBold
@@ -134,8 +157,50 @@ goButton.BorderSizePixel = 0
 goButton.Parent = contentFrame
 
 local goCorner = Instance.new("UICorner")
-goCorner.CornerRadius = UDim.new(0, 8)
+goCorner.CornerRadius = UDim.new(0, 10)
 goCorner.Parent = goButton
+
+-- ============================================
+-- BOLA GIRATÓRIA MINIMIZADA
+-- ============================================
+local miniFrame = Instance.new("Frame")
+miniFrame.Name = "MiniFrame"
+miniFrame.Size = UDim2.new(0, 80, 0, 80)
+miniFrame.Position = UDim2.new(1, -100, 0.5, -40)
+miniFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 25)
+miniFrame.BorderSizePixel = 0
+miniFrame.Parent = screenGui
+miniFrame.Visible = false
+
+local miniCorner = Instance.new("UICorner")
+miniCorner.CornerRadius = UDim.new(0, 15)
+miniCorner.Parent = miniFrame
+
+local miniStroke = Instance.new("UIStroke")
+miniStroke.Color = Color3.fromRGB(138, 43, 226)
+miniStroke.Thickness = 2
+miniStroke.Parent = miniFrame
+
+-- Imagem da bola (emoji ou símbolo)
+local miniLabel = Instance.new("TextLabel")
+miniLabel.Name = "MiniLabel"
+miniLabel.Size = UDim2.new(1, 0, 1, 0)
+miniLabel.BackgroundTransparency = 1
+miniLabel.TextColor3 = Color3.fromRGB(138, 43, 226)
+miniLabel.TextSize = 40
+miniLabel.Font = Enum.Font.GothamBold
+miniLabel.Text = "⚡"
+miniLabel.Parent = miniFrame
+
+-- Animação de rotação
+local rotating = false
+local function rotateEclipse()
+    rotating = true
+    while rotating and miniFrame.Visible do
+        miniLabel.Rotation = (miniLabel.Rotation + 10) % 360
+        wait(0.05)
+    end
+end
 
 -- ============================================
 -- FUNÇÕES DE INTERFACE
@@ -143,7 +208,6 @@ goCorner.Parent = goButton
 
 -- Função para tornar o menu arrastável
 local dragging = false
-local dragInput = nil
 local dragStart = nil
 local startPos = nil
 
@@ -169,20 +233,40 @@ UserInputService.InputEnded:Connect(function(input, gameProcessed)
     end
 end)
 
--- Botão Ocultar
+-- Botão Ocultar/Minimizar
 hideButton.MouseButton1Click:Connect(function()
     if contentFrame.Visible then
+        -- Minimizar
         contentFrame.Visible = false
+        mainFrame.Size = UDim2.new(0, 350, 0, 60)
         hideButton.Text = "+"
+        miniFrame.Visible = true
+        rotateEclipse()
     else
+        -- Maximizar
         contentFrame.Visible = true
+        mainFrame.Size = UDim2.new(0, 350, 0, 450)
         hideButton.Text = "−"
+        miniFrame.Visible = false
+        rotating = false
     end
 end)
 
 -- Botão Fechar
 closeButton.MouseButton1Click:Connect(function()
+    rotating = false
     screenGui:Destroy()
+end)
+
+-- Clicar na bola para expandir
+miniFrame.InputBegan:Connect(function(input, gameProcessed)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        contentFrame.Visible = true
+        mainFrame.Size = UDim2.new(0, 350, 0, 450)
+        hideButton.Text = "−"
+        miniFrame.Visible = false
+        rotating = false
+    end
 end)
 
 -- ============================================
@@ -191,7 +275,6 @@ end)
 local function findTopEggs()
     local eggs = {}
     
-    -- Procurar objetos com "egg" ou "ovo" no nome
     for _, obj in pairs(Workspace:GetDescendants()) do
         if obj:IsA("Model") or obj:IsA("Part") then
             local name = obj.Name:lower()
@@ -208,7 +291,6 @@ local function findTopEggs()
         end
     end
     
-    -- Ordenar por distância e retornar top 5
     table.sort(eggs, function(a, b) return a.distance < b.distance end)
     
     local topEggs = {}
@@ -223,7 +305,6 @@ end
 -- ATUALIZAR LISTA DE OVOS NO MENU
 -- ============================================
 local function updateEggList()
-    -- Limpar items anteriores
     for _, child in pairs(scrolling:GetChildren()) do
         if child:IsA("Frame") then
             child:Destroy()
@@ -235,17 +316,22 @@ local function updateEggList()
     for index, eggData in pairs(topEggs) do
         local eggButton = Instance.new("TextButton")
         eggButton.Name = "EggButton_" .. index
-        eggButton.Size = UDim2.new(1, -10, 0, 60)
-        eggButton.BackgroundColor3 = Config.selectedEgg == eggData.obj and Color3.fromRGB(0, 150, 180) or Color3.fromRGB(60, 60, 60)
+        eggButton.Size = UDim2.new(1, -10, 0, 55)
+        eggButton.BackgroundColor3 = Config.selectedEgg == eggData.obj and Color3.fromRGB(138, 43, 226) or Color3.fromRGB(35, 20, 60)
         eggButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-        eggButton.TextSize = 12
+        eggButton.TextSize = 11
         eggButton.Font = Enum.Font.Gotham
         eggButton.BorderSizePixel = 0
         eggButton.Parent = scrolling
         
         local eggCorner = Instance.new("UICorner")
-        eggCorner.CornerRadius = UDim.new(0, 6)
+        eggCorner.CornerRadius = UDim.new(0, 8)
         eggCorner.Parent = eggButton
+        
+        local eggStroke = Instance.new("UIStroke")
+        eggStroke.Color = Color3.fromRGB(138, 43, 226)
+        eggStroke.Thickness = 1
+        eggStroke.Parent = eggButton
         
         local distance = math.floor(eggData.distance)
         eggButton.Text = "#" .. index .. " - " .. eggData.name .. "\n📍 " .. distance .. "m away"
@@ -256,7 +342,7 @@ local function updateEggList()
         end)
     end
     
-    scrolling.CanvasSize = UDim2.new(0, 0, 0, #scrolling:GetChildren() * 65)
+    scrolling.CanvasSize = UDim2.new(0, 0, 0, math.max(10, #scrolling:GetChildren() * 63))
 end
 
 -- ============================================
@@ -284,18 +370,17 @@ local function collectEgg(eggObj)
         wait(0.01)
     end
     
-    -- Simular coleta
     wait(0.5)
     
-    -- Subir nas costas (simular)
+    -- Subir nas costas
     if humanoidRootPart.Parent then
         humanoidRootPart.CFrame = humanoidRootPart.CFrame * CFrame.new(0, 2, 0)
     end
     
     wait(0.3)
     
-    -- Retornar à base (spawn)
-    local basePos = Vector3.new(0, 20, 0) -- Ajuste conforme necessário
+    -- Retornar à base
+    local basePos = Vector3.new(0, 20, 0)
     for i = 0, 1, 0.05 do
         if not humanoidRootPart.Parent then break end
         humanoidRootPart.CFrame = humanoidRootPart.CFrame:Lerp(CFrame.new(basePos), 0.2)
@@ -303,7 +388,7 @@ local function collectEgg(eggObj)
     end
     
     goButton.Text = "GO TO EGG ➜"
-    goButton.BackgroundColor3 = Color3.fromRGB(0, 180, 100)
+    goButton.BackgroundColor3 = Color3.fromRGB(138, 43, 226)
     Config.collectingEgg = false
     
     wait(1)
@@ -318,10 +403,10 @@ goButton.MouseButton1Click:Connect(function()
         collectEgg(Config.selectedEgg)
     else
         goButton.Text = "SELECIONE UM OVO!"
-        goButton.BackgroundColor3 = Color3.fromRGB(220, 20, 20)
+        goButton.BackgroundColor3 = Color3.fromRGB(220, 20, 60)
         wait(2)
         goButton.Text = "GO TO EGG ➜"
-        goButton.BackgroundColor3 = Color3.fromRGB(0, 180, 100)
+        goButton.BackgroundColor3 = Color3.fromRGB(138, 43, 226)
     end
 end)
 
